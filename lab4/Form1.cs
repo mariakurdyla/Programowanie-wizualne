@@ -36,5 +36,28 @@ namespace lab4
             pictureBoxImage.Image = currentImage;
         }
 
+        private void btnInvertColors_Click(object sender, EventArgs e)
+        {
+            if (currentImage == null) return;
+            Bitmap temp = new Bitmap(currentImage);
+            for (int y = 0; y < temp.Height; y++)
+            {
+                for (int x = 0; x < temp.Width; x++)
+                {
+                    Color c = temp.GetPixel(x, y);
+                    temp.SetPixel(x, y, Color.FromArgb(c.A, 255 - c.R, 255 - c.G, 255 - c.B));
+                }
+            }
+            currentImage = temp;
+            pictureBoxImage.Image = currentImage;
+        }
+
+        private void btnUpsideDown_Click(object sender, EventArgs e)
+        {
+            if (currentImage == null) return;
+            currentImage.RotateFlip(RotateFlipType.RotateNoneFlipY);
+            pictureBoxImage.Image = currentImage;
+        }
+
     }
 }

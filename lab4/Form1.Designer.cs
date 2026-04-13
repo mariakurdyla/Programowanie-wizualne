@@ -67,6 +67,28 @@
             this.rb90.Name = "rb90";
             this.rb90.Size = new System.Drawing.Size(37, 17);
             this.rb90.Text = "90°";
+            // 
+            // btnInvertColors
+            // 
+            this.btnInvertColors.BackColor = System.Drawing.Color.LightBlue;
+            this.btnInvertColors.Location = new System.Drawing.Point(12, 164);
+            this.btnInvertColors.Name = "btnInvertColors";
+            this.btnInvertColors.Size = new System.Drawing.Size(120, 30);
+            this.btnInvertColors.TabIndex = 3;
+            this.btnInvertColors.Text = "Invert Colors";
+            this.btnInvertColors.UseVisualStyleBackColor = false;
+            this.btnInvertColors.Click += new System.EventHandler(this.btnInvertColors_Click);
+            // 
+            // btnUpsideDown
+            // 
+            this.btnUpsideDown.BackColor = System.Drawing.Color.LightBlue;
+            this.btnUpsideDown.Location = new System.Drawing.Point(12, 200);
+            this.btnUpsideDown.Name = "btnUpsideDown";
+            this.btnUpsideDown.Size = new System.Drawing.Size(120, 30);
+            this.btnUpsideDown.TabIndex = 4;
+            this.btnUpsideDown.Text = "Upside Down";
+            this.btnUpsideDown.UseVisualStyleBackColor = false;
+            this.btnUpsideDown.Click += new System.EventHandler(this.btnUpsideDown_Click);
             // Form1
             this.ClientSize = new System.Drawing.Size(570, 430);
             this.Controls.Add(this.btnOnlyGreen);
