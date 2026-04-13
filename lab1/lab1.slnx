@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../MathLibrary/MathLibrary.csproj" />
+  <Project Path="lab1.csproj" />
+</Solution>
