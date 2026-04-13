@@ -27,5 +27,21 @@ namespace lab4
             }
         }
 
+        private void btnOnlyGreen_Click(object sender, EventArgs e)
+        {
+            if (currentImage == null) return;
+            Bitmap temp = new Bitmap(currentImage);
+            for (int y = 0; y < temp.Height; y++)
+            {
+                for (int x = 0; x < temp.Width; x++)
+                {
+                    Color c = temp.GetPixel(x, y);
+                    if (c.G > c.R && c.G > c.B) { }
+                    else { temp.SetPixel(x, y, Color.Black); }
+                }
+            }
+            currentImage = temp;
+            pictureBoxImage.Image = currentImage;
+        }
     }
 }

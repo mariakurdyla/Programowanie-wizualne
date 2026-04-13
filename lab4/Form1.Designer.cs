@@ -20,6 +20,12 @@
             this.btnLoad.Size = new System.Drawing.Size(120, 30);
             this.btnLoad.Text = "Load";
             this.btnLoad.Click += new System.EventHandler(this.btnLoad_Click);
+            // btnOnlyGreen
+            this.btnOnlyGreen.BackColor = System.Drawing.Color.LightGreen;
+            this.btnOnlyGreen.Location = new System.Drawing.Point(12, 246);
+            this.btnOnlyGreen.Size = new System.Drawing.Size(120, 30);
+            this.btnOnlyGreen.Text = "OnlyGreen";
+            this.btnOnlyGreen.Click += new System.EventHandler(this.btnOnlyGreen_Click);
             // Form1
             this.ClientSize = new System.Drawing.Size(570, 430);
             this.Controls.Add(this.btnOnlyGreen);
