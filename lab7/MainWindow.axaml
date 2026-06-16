@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="lab7.MainWindow"
+        Title="Sekwencer DNA" Width="480" Height="550">
+
+    <StackPanel Margin="15" Spacing="12">
+
+        <Label Content="Wprowadź ciąg nukleotydów:" FontWeight="SemiBold" FontSize="14"/>
+
+        <TextBox Name="TxtSequenceInput"
+                 Height="160"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 Watermark="np. ACGT..." />
+
+        <Button Name="BtnRunAnalysis"
+                Content="Rozpocznij analizę k-merów"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Background="#2c3e50"
+                Foreground="White"
+                CornerRadius="5"
+                Padding="8"
+                Click="BtnRunAnalysis_Click"/>
+
+        <Label Content="Raport zliczeń (długość: 4):" FontWeight="SemiBold" FontSize="14"/>
+
+        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="4" Padding="5">
+            <ScrollViewer Height="190">
+                <TextBlock Name="TxtAnalysisOutput" TextWrapping="Wrap" />
+            </ScrollViewer>
+        </Border>
+
+    </StackPanel>
+</Window>
