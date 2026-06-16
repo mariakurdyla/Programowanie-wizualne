@@ -12,78 +12,110 @@
 
         private void InitializeComponent()
         {
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.btnDodaj = new System.Windows.Forms.Button();
-            this.btnUsun = new System.Windows.Forms.Button();
-            this.btnZapiszCsv = new System.Windows.Forms.Button();
-            this.btnOdczytajCsv = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            this.SuspendLayout();
+            dataGridView1 = new DataGridView();
+            btnDodaj = new Button();
+            btnUsun = new Button();
+            btnZapiszCsv = new Button();
+            btnOdczytajCsv = new Button();
+            btnZapiszJson = new Button();
+            btnOdczytajJson = new Button();
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            SuspendLayout();
             // 
             // dataGridView1
             // 
-            this.dataGridView1.AllowUserToAddRows = false;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(12, 12);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView1.Size = new System.Drawing.Size(550, 300);
-            this.dataGridView1.TabIndex = 0;
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1.Location = new Point(14, 14);
+            dataGridView1.Margin = new Padding(4, 3, 4, 3);
+            dataGridView1.Name = "dataGridView1";
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridView1.Size = new Size(642, 346);
+            dataGridView1.TabIndex = 0;
             // 
             // btnDodaj
             // 
-            this.btnDodaj.Location = new System.Drawing.Point(580, 12);
-            this.btnDodaj.Name = "btnDodaj";
-            this.btnDodaj.Size = new System.Drawing.Size(100, 40);
-            this.btnDodaj.TabIndex = 1;
-            this.btnDodaj.Text = "Dodaj";
-            this.btnDodaj.UseVisualStyleBackColor = true;
-            this.btnDodaj.Click += new System.EventHandler(this.btnDodaj_Click);
+            btnDodaj.Location = new Point(677, 14);
+            btnDodaj.Margin = new Padding(4, 3, 4, 3);
+            btnDodaj.Name = "btnDodaj";
+            btnDodaj.Size = new Size(117, 46);
+            btnDodaj.TabIndex = 1;
+            btnDodaj.Text = "Dodaj";
+            btnDodaj.UseVisualStyleBackColor = true;
+            btnDodaj.Click += btnDodaj_Click;
             // 
             // btnUsun
             // 
-            this.btnUsun.Location = new System.Drawing.Point(580, 60);
-            this.btnUsun.Name = "btnUsun";
-            this.btnUsun.Size = new System.Drawing.Size(100, 40);
-            this.btnUsun.TabIndex = 2;
-            this.btnUsun.Text = "Usuń";
-            this.btnUsun.UseVisualStyleBackColor = true;
-            this.btnUsun.Click += new System.EventHandler(this.btnUsun_Click);
+            btnUsun.Location = new Point(677, 69);
+            btnUsun.Margin = new Padding(4, 3, 4, 3);
+            btnUsun.Name = "btnUsun";
+            btnUsun.Size = new Size(117, 46);
+            btnUsun.TabIndex = 2;
+            btnUsun.Text = "Usuń";
+            btnUsun.UseVisualStyleBackColor = true;
+            btnUsun.Click += btnUsun_Click;
             // 
             // btnZapiszCsv
             // 
-            this.btnZapiszCsv.Location = new System.Drawing.Point(12, 330);
-            this.btnZapiszCsv.Name = "btnZapiszCsv";
-            this.btnZapiszCsv.Size = new System.Drawing.Size(120, 40);
-            this.btnZapiszCsv.TabIndex = 3;
-            this.btnZapiszCsv.Text = "Zapis do .csv";
-            this.btnZapiszCsv.UseVisualStyleBackColor = true;
-            this.btnZapiszCsv.Click += new System.EventHandler(this.btnZapiszCsv_Click);
+            btnZapiszCsv.Location = new Point(14, 381);
+            btnZapiszCsv.Margin = new Padding(4, 3, 4, 3);
+            btnZapiszCsv.Name = "btnZapiszCsv";
+            btnZapiszCsv.Size = new Size(140, 46);
+            btnZapiszCsv.TabIndex = 3;
+            btnZapiszCsv.Text = "Zapis do .csv";
+            btnZapiszCsv.UseVisualStyleBackColor = true;
+            btnZapiszCsv.Click += btnZapiszCsv_Click;
             // 
             // btnOdczytajCsv
             // 
-            this.btnOdczytajCsv.Location = new System.Drawing.Point(150, 330);
-            this.btnOdczytajCsv.Name = "btnOdczytajCsv";
-            this.btnOdczytajCsv.Size = new System.Drawing.Size(120, 40);
-            this.btnOdczytajCsv.TabIndex = 4;
-            this.btnOdczytajCsv.Text = "Odczyt z .csv";
-            this.btnOdczytajCsv.UseVisualStyleBackColor = true;
-            this.btnOdczytajCsv.Click += new System.EventHandler(this.btnOdczytajCsv_Click);
+            btnOdczytajCsv.Location = new Point(175, 381);
+            btnOdczytajCsv.Margin = new Padding(4, 3, 4, 3);
+            btnOdczytajCsv.Name = "btnOdczytajCsv";
+            btnOdczytajCsv.Size = new Size(140, 46);
+            btnOdczytajCsv.TabIndex = 4;
+            btnOdczytajCsv.Text = "Odczyt z .csv";
+            btnOdczytajCsv.UseVisualStyleBackColor = true;
+            btnOdczytajCsv.Click += btnOdczytajCsv_Click;
+            // 
+            // btnZapiszJson
+            // 
+            btnZapiszJson.Location = new Point(359, 381);
+            btnZapiszJson.Margin = new Padding(4, 3, 4, 3);
+            btnZapiszJson.Name = "btnZapiszJson";
+            btnZapiszJson.Size = new Size(140, 46);
+            btnZapiszJson.TabIndex = 6;
+            btnZapiszJson.Text = "Zapisz JSON";
+            btnZapiszJson.UseVisualStyleBackColor = true;
+            btnZapiszJson.Click += btnZapiszJson_Click;
+            // 
+            // btnOdczytajJson
+            // 
+            btnOdczytajJson.Location = new Point(516, 381);
+            btnOdczytajJson.Margin = new Padding(4, 3, 4, 3);
+            btnOdczytajJson.Name = "btnOdczytajJson";
+            btnOdczytajJson.Size = new Size(140, 46);
+            btnOdczytajJson.TabIndex = 5;
+            btnOdczytajJson.Text = "Odczytaj JSON";
+            btnOdczytajJson.UseVisualStyleBackColor = true;
+            btnOdczytajJson.Click += btnOdczytajJson_Click;
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(700, 390);
-            this.Controls.Add(this.btnOdczytajCsv);
-            this.Controls.Add(this.btnZapiszCsv);
-            this.Controls.Add(this.btnUsun);
-            this.Controls.Add(this.btnDodaj);
-            this.Controls.Add(this.dataGridView1);
-            this.Name = "Form1";
-            this.Text = "Zarządzanie Pracownikami";
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            this.ResumeLayout(false);
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(817, 450);
+            Controls.Add(btnOdczytajCsv);
+            Controls.Add(btnZapiszCsv);
+            Controls.Add(btnUsun);
+            Controls.Add(btnDodaj);
+            Controls.Add(dataGridView1);
+            Controls.Add(btnOdczytajJson);
+            Controls.Add(btnZapiszJson);
+            Margin = new Padding(4, 3, 4, 3);
+            Name = "Form1";
+            Text = "Zarządzanie Pracownikami";
+            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ResumeLayout(false);
         }
 
         private System.Windows.Forms.DataGridView dataGridView1;
@@ -91,5 +123,7 @@
         private System.Windows.Forms.Button btnUsun;
         private System.Windows.Forms.Button btnZapiszCsv;
         private System.Windows.Forms.Button btnOdczytajCsv;
+        private System.Windows.Forms.Button btnZapiszJson;
+        private System.Windows.Forms.Button btnOdczytajJson;
     }
 }

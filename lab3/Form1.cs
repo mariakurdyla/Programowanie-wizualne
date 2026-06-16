@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using System.Text.Json;
 
 namespace lab3
 {
@@ -152,5 +153,59 @@ namespace lab3
                 MessageBox.Show($"Błąd podczas odczytu: {ex.Message}", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        // -- METODY POMOCNICZE (dodaj, jeśli gałąź ich nie posiada) --
+        private System.Collections.Generic.List<Osoba> PobierzOsobyZTabeli()
+        {
+            var lista = new System.Collections.Generic.List<Osoba>();
+            foreach (DataRow row in dataTable.Rows)
+            {
+                lista.Add(new Osoba(
+                    Convert.ToInt32(row["ID"]),
+                    row["Imię"].ToString(),
+                    row["Nazwisko"].ToString(),
+                    Convert.ToInt32(row["Wiek"]),
+                    row["Stanowisko"].ToString()
+                ));
+            }
+            return lista;
+        }
+
+        private void WczytajDoTabeli(System.Collections.Generic.List<Osoba> osoby)
+        {
+            dataTable.Rows.Clear();
+            int maxId = 0;
+            foreach (var o in osoby)
+            {
+                dataTable.Rows.Add(o.ID, o.Imie, o.Nazwisko, o.Wiek, o.Stanowisko);
+                if (o.ID > maxId) maxId = o.ID;
+            }
+            nextId = maxId + 1;
+        }
+
+        private void btnZapiszJson_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog sfd = new SaveFileDialog { Filter = "Plik JSON (*.json)|*.json", Title = "Zapisz do JSON" };
+            if (sfd.ShowDialog() == DialogResult.OK)
+            {
+                var osoby = PobierzOsobyZTabeli();
+                string jsonString = JsonSerializer.Serialize(osoby);
+                File.WriteAllText(sfd.FileName, jsonString);
+                MessageBox.Show("Zapisano pomyślnie do pliku JSON.", "Sukces", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void btnOdczytajJson_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog { Filter = "Plik JSON (*.json)|*.json", Title = "Odczytaj z JSON" };
+            if (ofd.ShowDialog() == DialogResult.OK)
+            {
+                string jsonString = File.ReadAllText(ofd.FileName);
+                var osoby = JsonSerializer.Deserialize<System.Collections.Generic.List<Osoba>>(jsonString);
+                WczytajDoTabeli(osoby);
+                MessageBox.Show("Wczytano pomyślnie z pliku JSON.", "Sukces", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
     }
 }
