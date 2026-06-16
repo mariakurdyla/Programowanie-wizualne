@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using System.Xml.Serialization;
 
 namespace lab3
 {
@@ -152,5 +153,64 @@ namespace lab3
                 MessageBox.Show($"Błąd podczas odczytu: {ex.Message}", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private System.Collections.Generic.List<Osoba> PobierzOsobyZTabeli()
+        {
+            var lista = new System.Collections.Generic.List<Osoba>();
+            foreach (DataRow row in dataTable.Rows)
+            {
+                lista.Add(new Osoba(
+                    Convert.ToInt32(row["ID"]),
+                    row["Imię"].ToString(),
+                    row["Nazwisko"].ToString(),
+                    Convert.ToInt32(row["Wiek"]),
+                    row["Stanowisko"].ToString()
+                ));
+            }
+            return lista;
+        }
+
+        private void WczytajDoTabeli(System.Collections.Generic.List<Osoba> osoby)
+        {
+            dataTable.Rows.Clear();
+            int maxId = 0;
+            foreach (var o in osoby)
+            {
+                dataTable.Rows.Add(o.ID, o.Imie, o.Nazwisko, o.Wiek, o.Stanowisko);
+                if (o.ID > maxId) maxId = o.ID;
+            }
+            nextId = maxId + 1;
+        }
+
+        private void btnZapiszXml_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog sfd = new SaveFileDialog { Filter = "Plik XML (*.xml)|*.xml", Title = "Zapisz do XML" };
+            if (sfd.ShowDialog() == DialogResult.OK)
+            {
+                var osoby = PobierzOsobyZTabeli();
+                XmlSerializer serializer = new XmlSerializer(typeof(System.Collections.Generic.List<Osoba>));
+                using (TextWriter writer = new StreamWriter(sfd.FileName))
+                {
+                    serializer.Serialize(writer, osoby);
+                }
+                MessageBox.Show("Zapisano pomyślnie do pliku XML.", "Sukces", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void btnOdczytajXml_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog { Filter = "Plik XML (*.xml)|*.xml", Title = "Odczytaj z XML" };
+            if (ofd.ShowDialog() == DialogResult.OK)
+            {
+                XmlSerializer serializer = new XmlSerializer(typeof(System.Collections.Generic.List<Osoba>));
+                using (TextReader reader = new StreamReader(ofd.FileName))
+                {
+                    var osoby = (System.Collections.Generic.List<Osoba>)serializer.Deserialize(reader);
+                    WczytajDoTabeli(osoby);
+                }
+                MessageBox.Show("Wczytano pomyślnie z pliku XML.", "Sukces", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
     }
 }
